@@ -41,14 +41,14 @@ app.get('/', (req, res) => {
                 `;
             } 
             // CLOUDINARY VIDEO KE LIYE (<video> tag)
-            else if (video.cloudinary_url) {
-                mediaContent = `
-                    <video controls width="100%" height="auto">
-                        <source src="${video.cloudinary_url}" type="video/mp4">
-                        Aapka browser video ko support nahi karta.
-                    </video>
-                `;
-            }
+            else if (video.filename) {
+    mediaContent = `
+        <video controls width="100%" height="auto">
+            <source src="/${video.filename}" type="video/mp4"> 
+            Aapka browser video ko support nahi karta.
+        </video>
+    `;
+}
 
             // Agar koi media type mila
             if (mediaContent) {
